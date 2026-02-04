@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aishu 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: pop 0.6s ease;
+}
+
+h2, p { color: #fff; }
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.yes { background: #ff4d6d; color: #fff; }
+.no  { background: #fff; color: #ff4d6d; position: absolute; }
+
+.option {
+  background: #fff;
+  color: #ff4d6d;
+  width: 100%;
+}
+
+/* Button feedback */
+.correct-btn {
+  background: #4CAF50 !important;
+  color: #fff !important;
+  animation: bounce 0.5s ease;
+}
+
+.wrong-btn {
+  background: #ff4d4d !important;
+  color: #fff !important;
+  animation: shake 0.4s ease;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.hidden { display: none; }
+
+.popup {
+  background: linear-gradient(135deg, #ff758f, #ff4d6d);
+  padding: 35px;
+  border-radius: 25px;
+  width: 300px;
+  text-align: center;
+  color: white;
+  animation: pop 0.4s ease;
+}
+
+.letter {
+  background: linear-gradient(135deg, #fff1eb, #ffd1dc);
+  color: #ff4d6d;
+  padding: 35px;
+  border-radius: 30px;
+  width: 360px;
+  text-align: center;
+  font-family: Georgia, serif;
+  animation: openLetter 0.8s ease;
+}
+
+.emoji-end {
+  font-size: 90px;
+  animation: emojiEnd 2s ease forwards;
+}
+
+/* 🎁 Gift boxes */
+.box-grid span {
+  font-size: 55px;
+  margin: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.box-grid span:hover {
+  transform: scale(1.3);
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes bounce {
+  50% { transform: scale(1.15); }
+}
+
+@keyframes openLetter {
+  from { transform: scale(0.6) rotateX(90deg); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes emojiEnd {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="app"></div>
+
+<!-- ❌ Wrong -->
+<div id="wrongOverlay" class="overlay hidden">
+  <div class="popup">
+    <h2>😈 Dorikav ra BUDDODA!</h2>
+    <p>Na chetilo vundhi nikuuuu... 👊</p>
+    <button onclick="hide('wrongOverlay')">Okayyy 😤</button>
+  </div>
+</div>
+
+<!-- ✅ Correct -->
+<div id="correctOverlay" class="overlay hidden">
+  <div class="popup">
+    <h2>🎉 Correcttt! 🎉</h2>
+    <p>You’re smart, cute just like THE GREAT RISHIIIIIIIII 😍🔥</p>
+    <button onclick="next()">Continue 💖</button>
+  </div>
+</div>
+
+<!-- 💌 Letter -->
+<div id="letterOverlay" class="overlay hidden">
+  <div class="letter">
+    <h2>💌 For My Aishu 💌</h2>
+    <p>
+      You’re not just beautiful to look at,<br>
+      you’re beautiful to feel, to know, to love 💖<br><br>
+
+      Your heart carries a warmth<br>
+      that makes even my worst days feel safe ✨<br><br>
+
+      Your smile is my calm after chaos,<br>
+      and your chaos… is what makes my world complete 😌❤️<br><br>
+
+      In a thousand lifetimes,<br>
+      I’d still choose you — every single time 🌙<br><br>
+
+      🎉 Premium Rishi is now yours 🎉<br>
+      along with a small gift 🎁<br><br>
+
+      Happy Valentine’s Day ❤️<br>
+      Forever yours my cuttu puttuuu.
+    </p>
+    <button onclick="closeLetter()">Close 💕</button>
+  </div>
+</div>
+
+<!-- 🌸 Emoji -->
+<div id="emojiOverlay" class="overlay hidden">
+  <div class="emoji-end">💖✨🥰💌</div>
+</div>
+
+<!-- 🎁 Gift Box Game -->
+<div id="boxOverlay" class="overlay hidden">
+  <div class="popup">
+    <h2>🎁 Saraina dabba ni enchukondiiii</h2>
+    <p>Your gift is in one of these 😏</p>
+    <div class="box-grid">
+      <span onclick="boxClicked(this)">📦</span>
+      <span onclick="boxClicked(this)">🎁</span>
+      <span onclick="boxClicked(this)">💝</span>
+      <span onclick="boxClicked(this)">🧧</span>
+    </div>
+  </div>
+</div>
+
+<!-- 🎁 Box Result -->
+<div id="boxResultOverlay" class="overlay hidden">
+  <div class="popup" id="boxResultContent"></div>
+</div>
+
+<script>
+const app = document.getElementById("app");
+let nextPage = null;
+
+function hide(id){document.getElementById(id).classList.add("hidden");}
+
+function page1(){
+  app.innerHTML=`
+  <h2>Will you be my Valentine Miss Aishuuu Garuuu? 💌</h2>
+  <button class="yes" onclick="page2()">Yes 💖</button>
+  <button class="no" id="noBtn">No 😝</button>`;
+  const noBtn=document.getElementById("noBtn");
+  noBtn.onmouseover=()=>{
+    noBtn.style.top=Math.random()*80+"%";
+    noBtn.style.left=Math.random()*80+"%";
+  }
+}
+
+function page2(){
+  app.innerHTML=`<h2>Unlock Premium Version of Rishi 😝✨</h2>
+  <button class="yes" onclick="sweet()">Start 🚀</button>`;
+}
+
+function sweet(){
+  nextPage=aishu;
+  app.innerHTML=`
+  <h2>Which sweet do I like the mosttt? 🍬</h2>
+  <button class="option" onclick="wrong(this)">Gulab Jamun</button>
+  <button class="option" onclick="wrong(this)">Rasgulla</button>
+  <button class="option" onclick="correct(this)">Kaju Katli</button>
+  <button class="option" onclick="wrong(this)">Jalebi</button>`;
+}
+
+function aishu(){
+  nextPage=date;
+  app.innerHTML=`
+  <h2>What does Aishu like to do the most? 😆</h2>
+  <button class="option" onclick="wrong(this)">Irritate Rishi</button>
+  <button class="option" onclick="wrong(this)">Eat Rishi brain</button>
+  <button class="option" onclick="wrong(this)">Beat Rishi</button>
+  <button class="option" onclick="correct(this)">All of the above 😭❤️</button>`;
+}
+
+function date(){
+  app.innerHTML=`
+  <h2>When was the first message I sent you? 💬</h2>
+  <button class="option" onclick="wrong(this)">18 Jan</button>
+  <button class="option" onclick="final()">20 Jan</button>
+  <button class="option" onclick="wrong(this)">17 Jan</button>
+  <button class="option" onclick="wrong(this)">25 Dec</button>`;
+}
+
+function wrong(btn){
+  btn.classList.add("wrong-btn");
+  setTimeout(()=>btn.classList.remove("wrong-btn"),400);
+  document.getElementById("wrongOverlay").classList.remove("hidden");
+}
+
+function correct(btn){
+  btn.classList.add("correct-btn");
+  setTimeout(()=>{
+    btn.classList.remove("correct-btn");
+    document.getElementById("correctOverlay").classList.remove("hidden");
+  },300);
+}
+
+function next(){
+  hide("correctOverlay");
+  nextPage();
+}
+
+function final(){
+  document.getElementById("letterOverlay").classList.remove("hidden");
+}
+
+function closeLetter(){
+  hide("letterOverlay");
+  app.innerHTML="";
+  document.getElementById("emojiOverlay").classList.remove("hidden");
+  setTimeout(()=>{
+    hide("emojiOverlay");
+    document.getElementById("boxOverlay").classList.remove("hidden");
+  },1800);
+}
+
+let boxAttempts = 0;
+
+/* 🎁 Box click logic */
+function boxClicked(el){
+  boxAttempts++;
+  el.classList.add("wrong-btn");
+
+  if(boxAttempts < 4){
+    document.getElementById("boxResultContent").innerHTML = `
+      <h2>Pappu lo kaalu vesav mikeee😌!</h2>
+      <p>Em parledhuuu ni pakkane vunna cute face ki oka muddu ichhesiii inko try icchukondiii... ee offer koddi sepu matrame💖</p>
+      <button onclick="retryBox()">Choose Again ✨</button>`;
+  } else {
+    document.getElementById("boxResultContent").innerHTML = `
+      <h2>😂 Haha!</h2>
+      <p>
+        Mundu chudu ra chippeshhh👊😌
+      </p>
+      <button onclick="retryBox()">Okayyy 😂</button>`;
+  }
+
+  document.getElementById("boxResultOverlay").classList.remove("hidden");
+}
+
+function retryBox(){
+  document.getElementById("boxResultOverlay").classList.add("hidden");
+}
+
+
+page1();
+</script>
+
+</body>
+</html>
